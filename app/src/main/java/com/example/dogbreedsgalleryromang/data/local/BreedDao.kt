@@ -36,4 +36,8 @@ interface BreedDao {
     // Удаление всех пород
     @Query("DELETE FROM breeds")
     suspend fun deleteAllBreeds()
+
+    // Cохранение избранного после обновления данных из интернета
+    @Query("SELECT * FROM breeds")
+    suspend fun getAllBreedsOnce(): List<BreedEntity>
 }
