@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.asStateFlow
 
 class BreedViewModel(
     private val repository: BreedRepository
@@ -132,6 +133,31 @@ class BreedViewModel(
                 id = breed.id,
                 isFavorite = !breed.isFavorite
             )
+        }
+    }
+
+    private val _imagesState = MutableStateFlow(BreedImagesUiState())
+
+    val imagesState: StateFlow<BreedImagesUiState> =
+        _imagesState.asStateFlow()
+
+    fun loadBreedImages(breedId: Int) {
+        viewModelScope.launch {
+            _imagesState.value = BreedImagesUiState(
+                isLoading = true
+            )
+
+            val result = repository.getBreedImages(breedId)
+
+            result.onSuccess { images ->
+                _imagesState.value = BreedImagesUiState(
+                    images = images
+                )
+            }.onFailure { exception ->
+                _imagesState.value = BreedImagesUiState(
+                    error = exception.message ?: "Не удалось загрузить фотографии"
+                )
+            }
         }
     }
 }
