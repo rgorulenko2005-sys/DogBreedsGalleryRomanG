@@ -68,4 +68,21 @@ class BreedRepositoryImpl(
     ) {
         dao.updateFavorite(id, isFavorite)
     }
+
+    override suspend fun getBreedImages(id: Int): Result<List<String>> {
+        return try {
+            val images = api.getBreedImages(
+                breedId = id,
+                limit = 20
+            )
+
+            Result.success(
+                images.mapNotNull { it.url }
+            )
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
 }

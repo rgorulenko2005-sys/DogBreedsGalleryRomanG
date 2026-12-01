@@ -18,4 +18,5 @@ interface BreedRepository {
         isFavorite: Boolean
     )
 
+    suspend fun getBreedImages(id: Int): Result<List<String>>
 }
