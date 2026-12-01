@@ -15,6 +15,14 @@ object RetrofitClient {
         .build()
 
     private val okHttpClient = OkHttpClient.Builder()
+        .addInterceptor { chain ->
+            val request = chain.request()
+                .newBuilder()
+                .addHeader("x-api-key", "live_PWvTUpTfObZSPAtLeYjjRADA585Pi7IsanLzFe9KftZhlHFiwm0G26HXQgCetwuM")
+                .build()
+
+            chain.proceed(request)
+        }
         .build()
 
     val api: DogApiService by lazy {

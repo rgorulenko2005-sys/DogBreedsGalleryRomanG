@@ -17,4 +17,5 @@ interface BreedRepository {
         id: Int,
         isFavorite: Boolean
     )
+
 }
