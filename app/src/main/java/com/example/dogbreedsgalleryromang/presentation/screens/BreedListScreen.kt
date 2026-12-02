@@ -26,9 +26,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
 import com.example.dogbreedsgalleryromang.domain.model.Breed
 import com.example.dogbreedsgalleryromang.presentation.viewmodel.BreedViewModel
+import com.example.dogbreedsgalleryromang.presentation.components.DogImage
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -156,8 +156,8 @@ private fun BreedCard(
                 .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            AsyncImage(
-                model = breed.imageUrl,
+            DogImage(
+                imageUrl = breed.imageUrl,
                 contentDescription = breed.name,
                 modifier = Modifier.size(100.dp),
                 contentScale = ContentScale.Crop

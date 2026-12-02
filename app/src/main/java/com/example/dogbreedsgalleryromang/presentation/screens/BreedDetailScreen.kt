@@ -11,9 +11,8 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.Text
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -22,8 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil.compose.AsyncImage
 import com.example.dogbreedsgalleryromang.domain.model.Breed
+import com.example.dogbreedsgalleryromang.presentation.components.DogImage
 import com.example.dogbreedsgalleryromang.presentation.viewmodel.BreedViewModel
 
 @Composable
@@ -76,8 +75,8 @@ fun BreedDetailScreen(
                 .fillMaxWidth()
                 .height(260.dp)
         ) { page ->
-            AsyncImage(
-                model = images[page],
+            DogImage(
+                imageUrl = images[page],
                 contentDescription = breed.name,
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop
