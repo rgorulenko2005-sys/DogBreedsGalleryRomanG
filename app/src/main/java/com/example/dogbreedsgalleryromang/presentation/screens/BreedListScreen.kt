@@ -29,7 +29,7 @@ import com.example.dogbreedsgalleryromang.domain.model.Breed
 import com.example.dogbreedsgalleryromang.presentation.viewmodel.BreedViewModel
 
 @Composable
-fun BreedListScreen(viewModel: BreedViewModel) {
+fun BreedListScreen(viewModel: BreedViewModel, onBreedClick: (Breed) -> Unit) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     Column(
@@ -91,6 +91,9 @@ fun BreedListScreen(viewModel: BreedViewModel) {
                             breed = breed,
                             onFavoriteClick = {
                                 viewModel.toggleFavorite(breed)
+                            },
+                            onClick = {
+                                onBreedClick(breed)
                             }
                         )
                     }
@@ -101,13 +104,8 @@ fun BreedListScreen(viewModel: BreedViewModel) {
 }
 
 @Composable
-private fun BreedCard(
-    breed: Breed,
-    onFavoriteClick: () -> Unit
-) {
-    Card(
-        modifier = Modifier.fillMaxWidth()
-    ) {
+private fun BreedCard(breed: Breed, onFavoriteClick: () -> Unit, onClick: () -> Unit) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()

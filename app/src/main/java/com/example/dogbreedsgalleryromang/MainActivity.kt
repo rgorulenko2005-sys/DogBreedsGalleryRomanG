@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
-import com.example.dogbreedsgalleryromang.presentation.screens.BreedListScreen
+import com.example.dogbreedsgalleryromang.presentation.DogBreedsNavigation
 import com.example.dogbreedsgalleryromang.presentation.viewmodel.BreedViewModel
 import com.example.dogbreedsgalleryromang.ui.theme.DogBreedsGalleryRomanGTheme
 
@@ -19,7 +19,7 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             DogBreedsGalleryRomanGTheme {
-                BreedListScreen(viewModel = viewModel)
+                DogBreedsNavigation(viewModel)
             }
         }
     }
