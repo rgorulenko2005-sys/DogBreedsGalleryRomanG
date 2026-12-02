@@ -26,12 +26,14 @@ import com.example.dogbreedsgalleryromang.presentation.components.DogImage
 import com.example.dogbreedsgalleryromang.presentation.viewmodel.BreedViewModel
 
 @Composable
-fun BreedDetailScreen(
-    breed: Breed,
-    viewModel: BreedViewModel,
-    onBackClick: () -> Unit
-) {
+fun BreedDetailScreen(breed: Breed, viewModel: BreedViewModel, onBackClick: () -> Unit) {
     val imagesState by viewModel.imagesState.collectAsStateWithLifecycle()
+
+    val favoriteBreeds by viewModel.favoriteBreeds.collectAsStateWithLifecycle()
+
+    val currentBreed = favoriteBreeds.find {
+        it.id == breed.id
+    } ?: breed
 
     LaunchedEffect(breed.id) {
         viewModel.loadBreedImages(breed.id)
@@ -121,13 +123,11 @@ fun BreedDetailScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         Button(
-            onClick = {
-                viewModel.toggleFavorite(breed)
-            },
+            onClick = { viewModel.toggleFavorite(currentBreed) },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(
-                if (breed.isFavorite) {
+                if (currentBreed.isFavorite) {
                     "Remove from favorites ♥"
                 } else {
                     "Add to favorites ♡"
